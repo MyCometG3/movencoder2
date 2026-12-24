@@ -769,7 +769,7 @@
 					/usr/local/lib,
 					/opt/local/lib,
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.14;
 				MODULEMAP_FILE = "";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
 				ONLY_ACTIVE_ARCH = NO;
@@ -814,7 +814,7 @@
 					/usr/local/lib,
 					/opt/local/lib,
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.14;
 				MODULEMAP_FILE = "";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu17 gnu++20";
 				ONLY_ACTIVE_ARCH = NO;
