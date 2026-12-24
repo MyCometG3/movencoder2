@@ -509,7 +509,10 @@ Internal components should have comprehensive unit tests:
 ```objective-c
 // Example test for MEVideoEncoderConfig
 - (void)testVideoEncoderConfig {
-    NSDictionary *dict = @{@"c": @"libx264", @"r": @"30000:1001"};
+    NSDictionary *dict = @{
+        kMEVECodecNameKey: @"libx264",
+        kMEVECodecFrameRateKey: [NSValue valueWithCMTime:CMTimeMake(30000, 1001)]
+    };
     NSError *error = nil;
     MEVideoEncoderConfig *config = [MEVideoEncoderConfig configFromLegacyDictionary:dict error:&error];
 

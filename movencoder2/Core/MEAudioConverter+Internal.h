@@ -8,6 +8,13 @@
 //  SPDX-License-Identifier: GPL-2.0-or-later
 //
 
+/**
+ * @header MEAudioConverter+Internal.h
+ * @abstract Internal interfaces for MEAudioConverter
+ * @discussion This header is not intended for external use.
+ * @internal
+ */
+
 #ifndef MEAudioConverter_Internal_h
 #define MEAudioConverter_Internal_h
 

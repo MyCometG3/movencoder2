@@ -96,13 +96,13 @@ movencoder2 implements a layered architecture with clear separation of concerns:
 **Key Methods:**
 ```objective-c
 - (instancetype)initWithInput:(NSURL*)input output:(NSURL*)output;
-- (BOOL)transcode:(NSError**)error;
-- (void)cancel;
+- (void)startAsync;
+- (void)cancelAsync;
 ```
 
 **Categories:**
 - `METranscoder+paramParser.m` - Parameter parsing logic
-- `METranscoder+prepareChannels.m` - Channel preparation logic
+- `METranscoder+prepareChannels.m` - Reserved category; currently contains no channel-preparation logic
 - `METranscoder+AudioChannels.h/m` - Audio channel setup
 - `METranscoder+VideoChannels.h/m` - Video channel setup
 - `METranscoder+CodecHelpers.h/m` - Codec helper utilities
@@ -348,9 +348,7 @@ void SetupFFmpegLogging(void);
 
 **Usage:**
 ```objective-c
-NSError *error = [MEErrorFormatter errorWithFFmpegCode:ret
-                                              operation:@"encoder open"
-                                              component:@"libx264"];
+NSString *message = [MEErrorFormatter stringFromFFmpegCode:ret];
 ```
 
 #### MEProgressUtil
@@ -565,7 +563,7 @@ CFTypeRef cfRef = (__bridge CFTypeRef)objcObject;
 NSObject *objcObject = (__bridge_transfer NSObject *)cfRef;
 ```
 
-**Count:** 53 bridging instances throughout codebase
+**Count:** 56 bridging instances throughout codebase
 
 ### Manual Memory Management
 

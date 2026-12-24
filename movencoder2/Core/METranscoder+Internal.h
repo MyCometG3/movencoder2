@@ -8,6 +8,13 @@
 //  SPDX-License-Identifier: GPL-2.0-or-later
 //
 
+/**
+ * @header METranscoder+Internal.h
+ * @abstract Internal interfaces for METranscoder
+ * @discussion This header is not intended for external use.
+ * @internal
+ */
+
 #ifndef METranscoder_Internal_h
 #define METranscoder_Internal_h
 

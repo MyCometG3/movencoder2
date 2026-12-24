@@ -56,27 +56,26 @@ transcoder.param = [@{
 [transcoder startAsync];
 ```
 
-### H.264 Encoding (libx264)
+### H.264 Encoding (AVFoundation)
 
 ```objective-c
-// Using libx264 encoder with custom options
+// Using the AVFoundation H.264 encoder
 transcoder.param = [@{
     kVideoEncodeKey: @YES,
-    kVideoCodecKey: @"libx264",
+    kVideoCodecKey: @"avc1",
     kVideoKbpsKey: @5000,
-    // Additional libx264 settings can be passed via dictionary
 } mutableCopy];
 
 [transcoder startAsync];
 ```
 
-### H.265 Encoding (libx265)
+### H.265 Encoding (AVFoundation)
 
 ```objective-c
-// Using libx265 encoder
+// Using the AVFoundation HEVC encoder
 transcoder.param = [@{
     kVideoEncodeKey: @YES,
-    kVideoCodecKey: @"libx265",
+    kVideoCodecKey: @"hvc1",
     kVideoKbpsKey: @8000,  // Higher bitrate for better quality
 } mutableCopy];
 
@@ -338,10 +337,10 @@ transcoder.endTime = CMTimeMake(60, 1);
 ```objective-c
 // Create type-safe encoder config
 NSDictionary *legacyConfig = @{
-    @"c": @"libx264",
-    @"r": @"30000:1001",
-    @"b": @"5M",
-    @"o": @"preset=medium:profile=high:level=4.1"
+    @"codecName": @"libx264",
+    @"codecFrameRate": [NSValue valueWithCMTime:CMTimeMake(30000, 1001)],
+    @"codecBitRate": @5000000,
+    @"codecOptions": @{@"preset": @"medium", @"profile": @"high", @"level": @"4.1"}
 };
 
 NSError *error = nil;
@@ -350,7 +349,7 @@ MEVideoEncoderConfig *config = [MEVideoEncoderConfig configFromLegacyDictionary:
 
 if (config) {
     NSLog(@"Codec: %@", config.rawCodecName);
-    NSLog(@"Frame rate: %.2f fps", 1.0 / CMTimeGetSeconds(config.frameRate));
+    NSLog(@"Frame rate: %.2f fps", CMTimeGetSeconds(config.frameRate));
     NSLog(@"Bitrate: %ld bps", (long)config.bitRate);
 
     // Check for validation issues
@@ -407,8 +406,8 @@ transcoder.completionCallback = ^{
         NSLog(@"❌ Error: %@", error.localizedDescription);
 
         // Check error domain and code
-        if ([error.domain isEqualToString:AVFoundationErrorDomain]) {
-            NSLog(@"AVFoundation error code: %ld", (long)error.code);
+        if ([error.domain isEqualToString:@"com.MyCometG3.movencoder2.ErrorDomain"]) {
+            NSLog(@"movencoder2 error code: %ld", (long)error.code);
         }
 
         // Check underlying errors

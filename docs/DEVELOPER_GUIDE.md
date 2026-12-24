@@ -35,12 +35,12 @@ $ xcodebuild test -scheme movencoder2Tests -destination 'platform=macOS'
 
 ```bash
 # Simple H.264 transcode
-$ ./movencoder2 -i input.mov -o output.mov --meve c=libx264:b=5M:r=30000/1001
+$ ./movencoder2 -i input.mov -o output.mov --meve "c=libx264;b=5M;r=30000:1001"
 
 # H.265 transcode with audio
 $ ./movencoder2 -i input.mov -o output.mov \
-    --meve c=libx265:b=8M:r=24:1 \
-    --meae on:kbps=192
+    --meve "c=libx265;b=8M;r=24:1" \
+    --ae "encode=y;bitrate=192k"
 ```
 
 ---
@@ -81,50 +81,33 @@ METranscoder *transcoder =
     [[METranscoder alloc] initWithInput:inputURL output:outputURL];
 
 // Configure settings
-transcoder.videoEncoderSetting = settings;
-transcoder.audioKbps = 192.0;
-transcoder.lpcmDepth = 16;
+transcoder.param = [@{
+    kVideoEncodeKey: @YES,
+    kVideoCodecKey: @"avc1",
+    kVideoKbpsKey: @5000
+} mutableCopy];
 
 // Set progress callback
-transcoder.progressBlock = ^(NSDictionary *info) {
-    NSNumber *progress = info[@"progress"];
+transcoder.progressCallback = ^(NSDictionary *info) {
+    NSNumber *progress = info[kProgressPercentKey];
     NSLog(@"Progress: %.1f%%", [progress floatValue]);
 };
 
-// Execute transcode
-NSError *error = nil;
-BOOL success = [transcoder transcode:&error];
+// Execute transcode asynchronously
+[transcoder startAsync];
 
-// Cancel operation
-[transcoder cancel];
+// Cancel operation when needed
+[transcoder cancelAsync];
 ```
 
 **MEManager** (Video Pipeline)
-```objective-c
-// Usually created internally by METranscoder
-MEManager *manager = [[MEManager alloc] initWithInput:input
-                                               output:output];
-
-// Configure encoder
-manager.videoEncoderSetting = encoderDict;
-manager.filterString = @"scale=1920:1080";
-
-// Monitor status
-BOOL failed = manager.failed;
-AVAssetWriterStatus status = manager.writerStatus;
-```
+`MEManager` is an internal component created and configured by `METranscoder`.
+Use `METranscoder.param` and `startAsync` instead of constructing or configuring
+`MEManager` directly.
 
 **MEAudioConverter**
-```objective-c
-// Usually created internally by METranscoder
-MEAudioConverter *converter =
-    [[MEAudioConverter alloc] initWithInput:input
-                                     output:output];
-
-converter.targetKbps = 192.0;
-converter.targetDepth = 16;
-converter.volumeAdjustment = 0.0; // dB
-```
+`MEAudioConverter` is an internal component created and configured by
+`METranscoder`. Configure audio through `METranscoder.param`.
 
 ### Pipeline Layer
 
@@ -218,14 +201,8 @@ SetupFFmpegLogging();
 
 **MEErrorFormatter**
 ```objective-c
-// Convert FFmpeg error codes to NSError
-int ret = avcodec_open2(...);
-if (ret < 0) {
-    NSError *error =
-        [MEErrorFormatter errorWithFFmpegCode:ret
-                                     operation:@"encoder open"
-                                     component:@"libx264"];
-}
+int ret = -1; // Example FFmpeg error code
+NSString *message = [MEErrorFormatter stringFromFFmpegCode:ret];
 ```
 
 **MEProgressUtil**
@@ -272,22 +249,21 @@ avc_parse_nal_units(&buf, &size);  // Annex B → AVCC
 **parseUtil**
 ```objective-c
 // Parse command-line arguments
-NSDictionary *params = parseVideoEncoderOptions(optarg);
-NSDictionary *audioParams = parseAudioEncoderOptions(optarg);
-
-// Safe integer parsing
-long long value = parseLongLong(string, &valid);
+NSNumber *value = parseInteger(string);
+NSValue *frameRate = parseTime(string);
+NSDictionary *options = parseCodecOptions(string);
 ```
 
 **monitorUtil**
 ```objective-c
-// Setup signal handlers
-setupSignalHandlers();
+monitor_block_t monitorBlock = ^{};
+cancel_block_t cancelBlock = ^{};
+int exitCode = 0;
+NSString *message = nil;
+NSString *errorMessage = nil;
 
-// Check for interruption
-if (shouldTerminate()) {
-    // Cancel operation
-}
+startMonitor(monitorBlock, cancelBlock);
+finishMonitor(exitCode, message, errorMessage);
 ```
 
 ---
@@ -336,13 +312,10 @@ while (processing) {
 ### Progress Reporting Pattern
 
 ```objective-c
-transcoder.progressBlock = ^(NSDictionary *info) {
-    NSNumber *progressNum = info[@"progress"];
-    NSNumber *timeRemaining = info[@"timeRemaining"];
+transcoder.progressCallback = ^(NSDictionary *info) {
+    NSNumber *progressNum = info[kProgressPercentKey];
 
-    printf("\rProgress: %.1f%% (%.0fs remaining)",
-           [progressNum doubleValue],
-           [timeRemaining doubleValue]);
+    printf("\rProgress: %.1f%%", [progressNum doubleValue]);
     fflush(stdout);
 };
 ```
@@ -454,14 +427,16 @@ kAudioCodecKey                 // NSString: audio codec (FourCC as string)
 
 - (void)testErrorCondition {
     // Arrange & Act
+    NSDictionary *invalidDict = @{};
     NSError *error = nil;
     MEVideoEncoderConfig *config =
         [MEVideoEncoderConfig configFromLegacyDictionary:invalidDict
                                                    error:&error];
 
     // Assert
-    XCTAssertNil(config);
-    XCTAssertNotNil(error);
+    XCTAssertNotNil(config);
+    XCTAssertGreaterThan(config.issues.count, 0U);
+    XCTAssertNil(error);
 }
 
 @end
@@ -478,14 +453,23 @@ kAudioCodecKey                 // NSString: audio codec (FourCC as string)
     METranscoder *transcoder =
         [[METranscoder alloc] initWithInput:input output:output];
 
-    transcoder.videoEncoderSetting = [self testEncoderSettings];
+    XCTestExpectation *completion =
+        [self expectationWithDescription:@"transcode completion"];
+    transcoder.callbackQueue = dispatch_get_main_queue();
+    transcoder.completionCallback = ^{
+        XCTAssertTrue(transcoder.finalSuccess, @"Transcode failed: %@", transcoder.finalError);
+        [completion fulfill];
+    };
 
-    // Execute
-    NSError *error = nil;
-    BOOL success = [transcoder transcode:&error];
+    // Configure and execute asynchronously
+    transcoder.param = [@{
+        kVideoEncodeKey: @YES,
+        kVideoCodecKey: @"avc1",
+        kVideoKbpsKey: @5000
+    } mutableCopy];
+    [transcoder startAsync];
 
-    // Verify
-    XCTAssertTrue(success, @"Transcode failed: %@", error);
+    [self waitForExpectations:@[completion] timeout:30.0];
     XCTAssertTrue([[NSFileManager defaultManager] fileExistsAtPath:output.path]);
 
     // Cleanup
@@ -586,7 +570,7 @@ Check:
 @interface METranscoder : NSObject
 
 // Methods: camelCase starting lowercase
-- (BOOL)transcode:(NSError **)error;
+- (void)startAsync;
 
 // Properties: camelCase starting lowercase
 @property (nonatomic) NSInteger bitRate;

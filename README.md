@@ -228,6 +228,11 @@ Or to reduce audio by 2dB:
     libx265 based video encoder string. i.e. x265 -h long
 ```
 
+`--ve` cannot be combined with `--meve`, `--mex264`, or `--mex265`.
+The `--ae` options may be used with either video path. `--debug` applies to
+the FFmpeg video-manager path (`--meve`/`--mevf`); `--verbose` applies to the
+transcoder and registered managers.
+
 ### Arguments (--ve)
 
 These arguments are for AVFoundation based video encoder.
@@ -279,16 +284,16 @@ Example: `--meve "c=libx264;r=30000:1001;par=40:33;b=5M;clean=704:480:4:0;o=pres
 
 ```
 c=string
-    formatName or libName string video encoder. required.
+    formatName or libName string video encoder.
     e.g. c=libx264
 o=string
-    video encoder options of ffmpeg. preset and profile should be here. required.
+    video encoder options of ffmpeg. preset and profile should be here.
     each options are separated by colon (:).
     e.g. o=preset=medium:profile=high:level=4.1
     e.g. o=preset=medium:profile=high:level=4.1:maxrate=15M:bufsize=15M:crf=19:g=60:keyint_min=15:bf=3
     refer to: ffmpeg -encoders; ffmpeg -h encoder=libx264
 r=ratio
-    target frame rate for rate control. required.
+    target frame rate for rate control.
     e.g. r=30000:1001, r=25:1
 b=numeric
     target bit rate for rate control. only works for average bit rate encoding. optional.

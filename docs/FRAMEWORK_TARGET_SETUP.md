@@ -62,7 +62,7 @@ build/Debug/
 - **Product Name**: MovEncoder2.framework
 - **Architecture**: arm64 only
 - **Deployment Target**: macOS 12.0
-- **Source Files**: All .m files except main.m (19 files)
+- **Source Files**: All .m files except main.m (33 files)
 - **Public Headers**: 4 headers from Public/ directory
 - **System Frameworks**: Foundation, AVFoundation, CoreMedia, CoreVideo, VideoToolbox, CoreAudio
 - **External Libraries**: FFmpeg (libavcodec, libavformat, libavutil, etc.), libx264, libx265
@@ -82,7 +82,7 @@ build/Debug/
 - **Product Name**: movencoder2Tests.xctest
 - **Architecture**: arm64 only (updated for consistency)
 - **Deployment Target**: macOS 12.0
-- **Test Files**: MEPipelineIntegrationTests.m, MEVideoEncoderConfigTests.m
+- **Test Files**: 5 Objective-C test files in `movencoder2Tests/`
 
 ## Architecture Constraint
 
@@ -137,28 +137,25 @@ clang -arch arm64 -fmodules \
 ```objective-c
 #import <MovEncoder2/MovEncoder2.h>
 
-// Create configuration
-MEVideoEncoderConfig *config = [[MEVideoEncoderConfig alloc] init];
-[config setCodec:MEVideoCodecH264];
-
 // Create transcoder
 NSURL *inputURL = [NSURL fileURLWithPath:@"/path/to/input.mov"];
 NSURL *outputURL = [NSURL fileURLWithPath:@"/path/to/output.mov"];
 
 METranscoder *transcoder = [[METranscoder alloc] initWithInput:inputURL 
                                                          output:outputURL];
-[transcoder setConfig:config];
+transcoder.param = [@{
+    kVideoEncodeKey: @YES,
+    kVideoCodecKey: @"avc1",
+    kVideoKbpsKey: @5000
+} mutableCopy];
 
 // Set progress callback
-[transcoder setProgressBlock:^(double progress) {
-    NSLog(@"Progress: %.1f%%", progress * 100.0);
+transcoder.progressCallback = ^(NSDictionary *info) {
+    NSLog(@"Progress: %.1f%%", [info[kProgressPercentKey] doubleValue]);
 }];
 
 // Start transcoding
-BOOL success = [transcoder start];
-if (success) {
-    NSLog(@"Transcoding completed successfully");
-}
+[transcoder startAsync];
 ```
 
 ## Scheme Configuration

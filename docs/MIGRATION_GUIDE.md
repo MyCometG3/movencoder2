@@ -200,7 +200,7 @@ CVPixelBufferRef filtered = [filter filter:pixelBuffer error:&error];
 // Configure transcoder with encoding and filtering settings
 transcoder.param = [@{
     kVideoEncodeKey: @YES,
-    kVideoCodecKey: @"libx264",
+    kVideoCodecKey: @"avc1",
     kVideoKbpsKey: @5000
     // Filter settings would be configured here as well
 } mutableCopy];
@@ -233,7 +233,7 @@ NSDictionary *config = @{
 
 transcoder.param = [@{
     kVideoEncodeKey: @YES,              // ✅ Public
-    kVideoCodecKey: @"libx264",         // ✅ Public
+    kVideoCodecKey: @"avc1",            // ✅ Public AVFoundation H.264 FourCC
     kVideoKbpsKey: @5000                // ✅ Public (in kbps)
 } mutableCopy];
 ```
@@ -319,9 +319,9 @@ NSDictionary *config = [self parseConfigString:configString];
 
 // Use MEVideoEncoderConfig for parsing
 NSDictionary *dict = @{
-    @"c": @"libx264",
-    @"r": @"30000:1001",
-    @"b": @"5M"
+    @"codecName": @"libx264",
+    @"codecFrameRate": [NSValue valueWithCMTime:CMTimeMake(30000, 1001)],
+    @"codecBitRate": @5000000
 };
 
 NSError *error = nil;
@@ -331,7 +331,7 @@ MEVideoEncoderConfig *config = [MEVideoEncoderConfig configFromLegacyDictionary:
 if (config) {
     // Access properties type-safely
     NSLog(@"Codec: %@", config.rawCodecName);
-    NSLog(@"Frame rate: %f fps", 1.0 / CMTimeGetSeconds(config.frameRate));
+    NSLog(@"Frame rate: %f fps", CMTimeGetSeconds(config.frameRate));
     NSLog(@"Bitrate: %ld", (long)config.bitRate);
 }
 ```
@@ -468,12 +468,15 @@ See [XCODE_PROJECT_SETUP.md](XCODE_PROJECT_SETUP.md) for detailed framework setu
 
 **Cause:** Using internal constant that's not in public API
 
-**Solution:** Use public equivalent:
+**Solution:** Use the public AVFoundation FourCC for the public API:
 ```objective-c
 // Instead of kMEVECodecNameKey
-// Use kVideoCodecKey
-transcoder.param[kVideoCodecKey] = @"libx264";
+transcoder.param[kVideoCodecKey] = @"avc1";
 ```
+
+The public framework API does not expose libavcodec encoder selection.
+For libx264, use the command-line `--meve "c=libx264;..."` path or an
+internal `MEManager` integration.
 
 ### Issue: "Cannot find protocol declaration for 'MEManagerDelegate'"
 

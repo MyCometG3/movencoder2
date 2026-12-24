@@ -212,17 +212,17 @@ For distribution:
 ## Validation Checklist
 
 **Prerequisites:**
-- [ ] Framework target created in Xcode project
+- [x] Framework target created in Xcode project
 
 **Framework Configuration:**
-- [ ] Public directory added to Xcode project (framework target only)
-- [ ] All public headers marked as "Public" in framework target membership
-- [ ] Umbrella header configured in framework build settings
-- [ ] Framework builds without errors
-- [ ] Public headers accessible via `#import <MovEncoder2/...>`
-- [ ] Internal headers not visible in framework bundle
+- [x] Public directory added to Xcode project (framework target only)
+- [x] All public headers marked as "Public" in framework target membership
+- [x] Umbrella header configured in framework build settings
+- [x] Framework builds without errors
+- [x] Public headers accessible via `#import <MovEncoder2/...>`
+- [x] Internal headers not visible in framework bundle
 - [ ] Test app successfully links against framework
-- [ ] No private symbols exposed in public headers
+- [x] No private symbols exposed in public headers
 - [ ] Documentation builds correctly (if using HeaderDoc/Jazzy)
 
 **Current Status:**
@@ -278,7 +278,7 @@ When creating a .podspec:
 ```ruby
 Pod::Spec.new do |s|
   s.name         = "MovEncoder2"
-  s.version      = "1.0.0"
+  s.version      = "1.14"
   s.summary      = "QuickTime movie transcoding library"
   s.homepage     = "https://github.com/MyCometG3/movencoder2"
   s.license      = { :type => "GPL-2.0-or-later", :file => "COPYING.txt" }
@@ -309,23 +309,20 @@ end
 
 ## Summary: Command-Line Tool vs Framework
 
-### Current State (Command-Line Tool)
+### Current State
 
-The movencoder2 project currently builds as a **command-line tool**:
-- Target: `movencoder2` (type: `com.apple.product-type.tool`)
-- Output: Executable binary at `build/Debug/movencoder2` or similar
-- Headers: All headers accessible during build via direct `#import` statements
-- Usage: Run as CLI tool from terminal
+The project builds both the command-line tool and the framework:
+- `movencoder2` (type: `com.apple.product-type.tool`)
+- `MovEncoder2Framework` (type: `com.apple.product-type.framework`)
+- `movencoder2Tests` (unit test bundle)
 
-**The command-line tool does not need framework configuration** and can continue to use all headers directly. The Public API structure prepared in this PR serves as documentation of the intended public interface.
+The command-line target can access all project headers, while the framework
+exposes the four headers in `movencoder2/Public/`.
 
-### Future State (Framework)
+### Framework Usage
 
-When a framework target is added:
-- Target: `MovEncoder2` (type: `com.apple.product-type.framework`)
-- Output: `MovEncoder2.framework` bundle
-- Headers: Only public headers exposed in framework bundle
-- Usage: Link framework into other applications
+The `MovEncoder2.framework` bundle can be linked into macOS applications.
+Only the public headers are exposed through the framework module.
 
 ### Hybrid Approach (Recommended)
 

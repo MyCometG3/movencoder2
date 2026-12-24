@@ -33,11 +33,14 @@ movencoder2/Public/
 
 ### 3. Internal API Markers ✅
 
-Added `@internal` documentation warnings to **16 internal headers**:
+Added `@internal` documentation warnings to **22 internal headers**:
 
 **Core Layer:**
 - `MEManager.h` - Video encoding pipeline manager
 - `MEAudioConverter.h` - Audio processing coordinator
+- `MEManager+Internal.h` - Internal MEManager category interfaces
+- `METranscoder+Internal.h` - Internal METranscoder interfaces
+- `MEAudioConverter+Internal.h` - Internal MEAudioConverter interfaces
 
 **Pipeline Layer:**
 - `MEEncoderPipeline.h` - Video encoder abstraction
@@ -57,10 +60,10 @@ Added `@internal` documentation warnings to **16 internal headers**:
 - `MESecureLogging.h` - Secure logging infrastructure
 - `MEProgressUtil.h` - Progress calculation utilities
 - `MEErrorFormatter.h` - Error message formatting
+- `MECodecUtils.h` - Codec format utilities
+- `MEH26xNALUtils.h` - H.264/H.265 NAL utilities
 - `parseUtil.h` - Parameter parsing utilities
 - `monitorUtil.h` - Signal monitoring utilities
-
-(Note: `METranscoder+Internal.h` was already marked as internal)
 
 ### 4. Documentation Suite ✅
 
@@ -285,7 +288,7 @@ Create `MovEncoder2.podspec`:
 ```ruby
 Pod::Spec.new do |s|
   s.name         = "MovEncoder2"
-  s.version      = "1.0.0"
+  s.version      = "1.14"
   s.summary      = "QuickTime movie transcoding library"
   s.homepage     = "https://github.com/MyCometG3/movencoder2"
   s.license      = { :type => "GPL-2.0-or-later", :file => "COPYING.txt" }
@@ -342,7 +345,7 @@ With stable public API, adopt semantic versioning:
 
 ## Files Changed Summary
 
-### New Files (7 files, ~65 KB)
+### New Files (9 files, ~65 KB)
 - `movencoder2/Public/MovEncoder2.h` (umbrella header)
 - `movencoder2/Public/METranscoder.h` (copy)
 - `movencoder2/Public/MEVideoEncoderConfig.h` (copy)
@@ -353,14 +356,14 @@ With stable public API, adopt semantic versioning:
 - `docs/XCODE_PROJECT_SETUP.md`
 - `docs/INTERNAL_API_REFERENCE.md`
 
-### Modified Files (17 files)
+### Modified Files (23 files)
 - `README.md` (updated API structure section)
-- 16 internal headers (added `@internal` markers)
+- 22 internal headers (added `@internal` markers)
 
 ### Total Changes
 - **+65 KB** of documentation
-- **+21 files** created
-- **17 files** modified (minimal changes - added doc comments)
+- **9 files** created
+- **23 files** modified (minimal changes - added doc comments)
 - **Zero breaking changes** to existing code
 
 ---
@@ -369,15 +372,15 @@ With stable public API, adopt semantic versioning:
 
 Before merging, verify:
 
-- [ ] All documentation files are present and complete
-- [ ] Public/ directory contains 4 headers
-- [ ] All 16 internal headers have `@internal` markers
-- [ ] README reflects new structure
+- [x] All documentation files are present and complete
+- [x] Public/ directory contains 4 headers
+- [x] All 22 internal headers have `@internal` markers
+- [x] README reflects new structure
 - [ ] No changes to actual implementation code (except doc comments)
-- [ ] Xcode project configured (post-PR task)
-- [ ] Framework builds successfully (post-PR task)
-- [ ] Public headers accessible via umbrella header (post-PR task)
-- [ ] Internal headers not visible in framework (post-PR task)
+- [x] Xcode project configured
+- [x] Framework builds successfully
+- [x] Public headers accessible via umbrella header
+- [x] Internal headers not visible in framework
 
 ---
 

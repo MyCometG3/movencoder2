@@ -151,10 +151,10 @@ transcoder.completionCallback = ^{
 ```objective-c
 // Legacy configuration dictionary
 NSDictionary *legacyConfig = @{
-    @"c": @"libx264",
-    @"r": @"30000:1001",
-    @"b": @"5M",
-    @"o": @"preset=medium:profile=high:level=4.1"
+    @"codecName": @"libx264",
+    @"codecFrameRate": [NSValue valueWithCMTime:CMTimeMake(30000, 1001)],
+    @"codecBitRate": @5000000,
+    @"codecOptions": @{@"preset": @"medium", @"profile": @"high", @"level": @"4.1"}
 };
 
 // Convert to type-safe config
@@ -255,7 +255,7 @@ let transcoder = METranscoder(input: inputURL, output: outputURL)
 
 ```ruby
 # Future CocoaPods support (planned)
-pod 'MovEncoder2', '~> 1.0'
+pod 'MovEncoder2', '~> 1.14'
 ```
 
 ---
