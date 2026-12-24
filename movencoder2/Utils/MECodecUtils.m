@@ -26,7 +26,7 @@ static inline uint32_t read_be24_pattern(const uint8_t *p, const uint8_t *pEnd) 
     }
 }
 
-static NSData* payload2NALs(NSArray *payloadArray) {
+static NSData* _Nullable payload2NALs(NSArray *payloadArray) {
     if (payloadArray && [payloadArray count]) {
         const uint8_t startcode[4] = {0x00, 0x00, 0x00, 0x01};
         NSMutableData * nals = [NSMutableData data];
