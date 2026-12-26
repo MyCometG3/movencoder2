@@ -31,7 +31,7 @@
     $   sudo mkdir -p /usr/local/include
     $   sudo chmod 755 /usr/local/include
 
-## Rebuild 3 linked libraries from source
+## Rebuild 3 linked libraries from source (optional)
     $ sudo vi /opt/local/etc/macports/macports.conf
     macosx_deployment_target 12.0
     => Set macosx_deployment_target to 12.0 or so
@@ -43,20 +43,20 @@
       ls -l $item; otool -l $item | grep -nA4 'LC_BUILD_VERSION' | grep -E 'sdk|minos' ;done
     => Verify dylib LC_BUILD_VERSION-minos is as expected
 
+## Explicitly set compatible version (optional)
+    $ export MACOSX_DEPLOYMENT_TARGET=12.0
+
 ## Clone git repositories
     $ cd yourWorkDir
     $ git clone https://code.videolan.org/videolan/x264.git x264 ;
-    $ git clone https://bitbucket.org/multicoreware/x265_git.git x265 ;
+    $ git clone https://github.com/Multicorewareinc/x265.git x265 ;
     $ git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg ;
     $
     $ ls -l
     total 0
-    drwxr-xr-x  37 mycometg3  staff  1184 Oct  4 18:11 ffmpeg
-    drwxr-xr-x  28 mycometg3  staff   896 Oct  4 17:56 x264
-    drwxr-xr-x  13 mycometg3  staff   416 Oct  4 17:59 x265
-
-## Explicitly set compatible version 
-    $ export MACOSX_DEPLOYMENT_TARGET=12.0
+    drwxr-xr-x  38 mycometg3  staff  1216 Dec 26 10:04 ffmpeg
+    drwxr-xr-x  29 mycometg3  staff   928 Dec 26 10:00 x264
+    drwxr-xr-x  18 mycometg3  staff   576 Dec 26 10:01 x265
 
 ## Build/install x264 binary and libs (w/ high bit depth support)
     $ cd yourWorkDir/x264/
@@ -154,30 +154,30 @@
     $ 
     $ x264 --version
     x264 0.165.3223 0480cb0
-    (libswscale 9.3.100)
-    (libavformat 62.6.100)
-    built on Oct  5 2025, clang: 17.0.0 (clang-1700.3.19.1)
+    (libswscale 9.8.100)
+    (libavformat 62.19.101)
+    built on Dec 26 2026, clang: 21.0.0 (clang-2100.5.3.3)
     x264 configuration: --chroma-format=all
     libx264 configuration: --chroma-format=all
     x264 license: GPL version 2 or later
     libswscale/libavformat license: GPL version 3 or later
     $ 
     $ x265 --version
-    x265 [info]: HEVC encoder version 4.1+191-10f529eaa
-    x265 [info]: build info [Mac OS X][clang 17.0.0][64 bit] 8bit+10bit+12bit
+    x265 [info]: HEVC encoder version 4.4+23-39debe9af
+    x265 [info]: build info [Mac OS X][clang 21.0.0][64 bit] 8bit+10bit+12bit
     x265 [info]: using cpu capabilities: NEON Neon_DotProd Neon_I8MM
     $ 
     $ ffmpeg -version
-    ffmpeg version N-121326-g8fad52bd57 Copyright (c) 2000-2025 the FFmpeg developers
-    built with Apple clang version 17.0.0 (clang-1700.3.19.1)
-    configuration: --enable-gpl --enable-version3 --enable-shared --enable-libx264 --enable-libx265 --extra-cflags='-mmacosx-version-min=12.0' --extra-ldflags='-mmacosx-version-min=12.0'
-    libavutil      60. 13.100 / 60. 13.100
-    libavcodec     62. 16.100 / 62. 16.100
-    libavformat    62.  6.100 / 62.  6.100
-    libavdevice    62.  2.100 / 62.  2.100
-    libavfilter    11.  9.100 / 11.  9.100
-    libswscale      9.  3.100 /  9.  3.100
-    libswresample   6.  2.100 /  6.  2.100
+    ffmpeg version N-130843-g00a66e3283 Copyright (c) 2000-2026 the FFmpeg developers
+    built with Apple clang version 21.0.0 (clang-2100.5.3.3)
+    configuration: --enable-gpl --enable-version3 --enable-shared --enable-libx264 --enable-libx265
+    libavutil      61. 22.101 / 61. 22.101
+    libavcodec     63. 36.102 / 63. 36.102
+    libavformat    63. 24.100 / 63. 24.100
+    libavdevice    63.  6.100 / 63.  6.100
+    libavfilter    12. 13.100 / 12. 13.100
+    libswscale     10.  6.100 / 10.  6.100
+    libswresample   7.  7.100 /  7.  7.100
 
     Exiting with exit code 0
     $ 
