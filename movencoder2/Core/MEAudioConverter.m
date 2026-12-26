@@ -28,40 +28,6 @@ static const void *kMEOutputQueueKey = &kMEOutputQueueKey;
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MEAudioConverter ()
-{
-    dispatch_queue_t _inputQueue;
-    dispatch_queue_t _outputQueue;
-    
-    // Input side
-    NSMutableArray* _inputBufferQueue;
-    BOOL _inputFinished;
-    RequestHandler _inputRequestHandler;
-    dispatch_queue_t _inputRequestQueue;
-    
-    // Output side
-    NSMutableArray* _outputBufferQueue;
-    BOOL _outputFinished;
-    dispatch_semaphore_t _outputDataSemaphore;
-    
-    // Converter
-    AVAudioConverter* _audioConverter;
-}
-
-@property (assign) BOOL failed;                       // atomic override
-@property (assign) AVAssetWriterStatus writerStatus;  // atomic override
-@property (assign) AVAssetReaderStatus readerStatus;  // atomic override
-
-@end
-
-NS_ASSUME_NONNULL_END
-
-/* =================================================================================== */
-// MARK: -
-/* =================================================================================== */
-
-NS_ASSUME_NONNULL_BEGIN
-
 @implementation MEAudioConverter
 
 @synthesize mediaTimeScale;
