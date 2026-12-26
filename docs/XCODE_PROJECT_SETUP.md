@@ -278,7 +278,7 @@ When creating a .podspec:
 ```ruby
 Pod::Spec.new do |s|
   s.name         = "MovEncoder2"
-  s.version      = "1.15"
+  s.version      = "1.16"
   s.summary      = "QuickTime movie transcoding library"
   s.homepage     = "https://github.com/MyCometG3/movencoder2"
   s.license      = { :type => "GPL-2.0-or-later", :file => "COPYING.txt" }
