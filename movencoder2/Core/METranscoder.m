@@ -9,6 +9,10 @@
 //
 
 #import "METranscoder+Internal.h"
+#import "METranscoder+CodecHelpers.h"
+#import "METranscoder+AudioChannels.h"
+#import "METranscoder+CompressionSettings.h"
+#import "METranscoder+VideoChannels.h"
 #import "MESecureLogging.h"
 #import "MEProgressUtil.h"
 

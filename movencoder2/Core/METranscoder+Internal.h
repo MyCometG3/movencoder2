@@ -116,38 +116,6 @@ NS_ASSUME_NONNULL_END
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface METranscoder (prepareChannels)
-
-@property (nonatomic, readonly) uint32_t audioFormatID;
-@property (nonatomic, readonly) uint32_t videoFormatID;
-
-- (void) prepareCopyChannelWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw of:(AVMediaType)type;
-- (void) prepareOtherMediaChannelsWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw;
-
-// MARK: -
-
-- (void) prepareAudioMediaChannelWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw;
-- (void) prepareAudioMEChannelsWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw;
-
-// MARK: -
-
-- (BOOL) hasFieldModeSupportOf:(AVMovieTrack*)track;
-- (void) addDecompressionPropertiesOf:(AVMovieTrack*)track setting:(NSMutableDictionary*)arOutputSetting;
-- (NSMutableDictionary<NSString*,id>*) videoCompressionSettingFor:(AVMovieTrack *)track;
-
-- (void) prepareVideoChannelsWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw;
-- (void) prepareVideoMEChannelsWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw;
-
-@end
-
-NS_ASSUME_NONNULL_END
-
-/* =================================================================================== */
-// MARK: -
-/* =================================================================================== */
-
-NS_ASSUME_NONNULL_BEGIN
-
 @interface METranscoder (paramParser)
 
 @property (nonatomic, readonly) BOOL copyOtherMedia;

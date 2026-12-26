@@ -119,7 +119,6 @@ This document describes the internal APIs of movencoder2. These APIs are **not p
 **Categories:**
 - `METranscoder()` - Private properties and ivars (`METranscoder+Internal.h`)
 - `METranscoder(paramParser)` - Parameter parsing (`METranscoder+paramParser.m`)
-- `METranscoder(prepareChannels)` - Channel setup (`METranscoder+prepareChannels.m`)
 - `METranscoder(AudioChannels)` - Audio channel configuration (`METranscoder+AudioChannels.h/m`)
 - `METranscoder(VideoChannels)` - Video channel configuration (`METranscoder+VideoChannels.h/m`)
 - `METranscoder(CodecHelpers)` - Codec helper utilities (`METranscoder+CodecHelpers.h/m`)

@@ -102,7 +102,6 @@ movencoder2 implements a layered architecture with clear separation of concerns:
 
 **Categories:**
 - `METranscoder+paramParser.m` - Parameter parsing logic
-- `METranscoder+prepareChannels.m` - Reserved category; currently contains no channel-preparation logic
 - `METranscoder+AudioChannels.h/m` - Audio channel setup
 - `METranscoder+VideoChannels.h/m` - Video channel setup
 - `METranscoder+CodecHelpers.h/m` - Codec helper utilities
