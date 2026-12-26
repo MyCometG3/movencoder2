@@ -22,6 +22,7 @@
 
 #import "MEManager.h"
 #import "MECommon.h"
+#import "MEUtils.h"
 
 @class MEFilterPipeline;
 @class MEEncoderPipeline;
@@ -36,19 +37,29 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MEManager ()
 {
+    AVFrame* input;
+
+    struct AVFPixelFormatSpec pxl_fmt_filter;  // Pixel format spec for filter
+
+    struct AVFrameColorMetadata cachedColorMetadata;  // Cache for input color metadata
+
+    void* inputQueueKey;
+    void* outputQueueKey;
+
     dispatch_queue_t _inputQueue;
     dispatch_queue_t _outputQueue;
 }
-@end
 
-@interface MEManager (Internal)
+/* =================================================================================== */
+// MARK: -
+/* =================================================================================== */
 
 // Pipeline components
-@property (nonatomic, strong, readonly) MEFilterPipeline *filterPipeline;
-@property (nonatomic, strong, readonly) MEEncoderPipeline *encoderPipeline;
-@property (nonatomic, strong, readonly) MESampleBufferFactory *sampleBufferFactory;
+@property (nonatomic, strong, readwrite) MEFilterPipeline *filterPipeline;
+@property (nonatomic, strong, readwrite) MEEncoderPipeline *encoderPipeline;
+@property (nonatomic, strong, readwrite) MESampleBufferFactory *sampleBufferFactory;
 
-// Synchronization semaphores
+// Synchronization semaphores as private properties (delegated to pipeline components)
 @property (readonly, nonatomic, strong) dispatch_semaphore_t timestampGapSemaphore;
 @property (readonly, nonatomic, strong) dispatch_semaphore_t filterReadySemaphore;
 @property (readonly, nonatomic, strong) dispatch_semaphore_t encoderReadySemaphore;
@@ -58,20 +69,24 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) dispatch_queue_t inputQueue;
 @property (nonatomic, strong) dispatch_block_t inputBlock;
 @property (nonatomic, strong) dispatch_queue_t outputQueue;
-- (void *)inputQueueKeyPtr;
-- (void *)outputQueueKeyPtr;
-
-// State management
-@property (atomic) BOOL queueing;
-@property (atomic) CMTimeScale time_base;
+@property (atomic) BOOL queueing;  // Made atomic - accessed across input/output queues
+@property (atomic) CMTimeScale time_base;  // Made atomic - accessed across input/output queues
 @property (nonatomic) CMTimeScale timeBase;
-@property (readwrite) BOOL failed;
-@property (readwrite) AVAssetWriterStatus writerStatus;
-@property (readwrite) AVAssetReaderStatus readerStatus;
-@property (atomic, readwrite) int64_t lastEnqueuedPTS;
-@property (atomic, readwrite) int64_t lastDequeuedPTS;
+@property (atomic, strong, nullable) __attribute__((NSObject)) CMFormatDescriptionRef desc;  // Made atomic - for output CMSampleBufferRef
+@property (atomic, strong, nullable) __attribute__((NSObject)) CFDictionaryRef pbAttachments; // Made atomic - for CVImageBufferRef
+
+// Cross-queue state
+@property (atomic, readwrite) int64_t lastEnqueuedPTS; // Made atomic - for Filter, accessed across queues
+@property (atomic, readwrite) int64_t lastDequeuedPTS; // Made atomic - for Filter, accessed across queues
 @property (atomic, assign) BOOL colorMetadataCached;
-@property (atomic, strong, readwrite, nullable) MEVideoEncoderConfig *videoEncoderConfig;
+
+// Public status redeclarations
+@property (readwrite) BOOL failed; // public atomic redefined
+@property (readwrite) AVAssetWriterStatus writerStatus; // MEInput
+@property (readwrite) AVAssetReaderStatus readerStatus; // MEOutput
+
+// Configuration management
+@property (atomic, strong, readwrite, nullable) MEVideoEncoderConfig *videoEncoderConfig; // lazy from videoEncoderSetting
 @property (atomic, assign) BOOL configIssuesLogged;
 
 // Computed properties
@@ -83,11 +98,13 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly) BOOL videoFilterFlushed;
 @property (readonly) BOOL videoEncoderFlushed;
 
-// Internal frame access
+// Internal frame and queue-key access
 - (void *)input; // AVFrame*
 - (void)setInput:(void *)frame; // AVFrame*
 - (struct AVFrameColorMetadata *)cachedColorMetadata;
 - (struct AVFPixelFormatSpec *)pxl_fmt_filter;
+- (void *)inputQueueKeyPtr;
+- (void *)outputQueueKeyPtr;
 
 @end
 

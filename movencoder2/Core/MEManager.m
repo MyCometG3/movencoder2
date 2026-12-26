@@ -10,6 +10,7 @@
 
 #import "MECommon.h"
 #import "MEManager.h"
+#import "MEManager+Internal.h"
 #import "MEManager+Queuing.h"
 #import "MEManager+Pipeline.h"
 #import "MEManager+SampleBuffer.h"
@@ -44,94 +45,7 @@ enum AVPixelFormat pix_fmt_list[] = { AV_PIX_FMT_YUV444P, AV_PIX_FMT_YUV422P, AV
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MEManager ()
-{
-    AVFrame* input ;
-    
-    struct AVFPixelFormatSpec pxl_fmt_filter;  // Pixel format spec for filter
-    
-    struct AVFrameColorMetadata cachedColorMetadata;  // Cache for input color metadata
-    
-    void* inputQueueKey;
-    void* outputQueueKey;
-}
-
-// Pipeline components
-@property (nonatomic, strong, readwrite) MEFilterPipeline *filterPipeline;
-@property (nonatomic, strong, readwrite) MEEncoderPipeline *encoderPipeline;
-@property (nonatomic, strong, readwrite) MESampleBufferFactory *sampleBufferFactory;
-
-// Synchronization semaphores as private properties (delegated to pipeline components)
-@property (readonly, nonatomic, strong) dispatch_semaphore_t timestampGapSemaphore;
-@property (readonly, nonatomic, strong) dispatch_semaphore_t filterReadySemaphore;
-@property (readonly, nonatomic, strong) dispatch_semaphore_t encoderReadySemaphore;
-@property (readonly, nonatomic, strong) dispatch_semaphore_t eagainDelaySemaphore;
-
-// private
-@property (nonatomic, strong) dispatch_queue_t inputQueue;
-@property (nonatomic, strong) dispatch_block_t inputBlock;
-@property (nonatomic, strong) dispatch_queue_t outputQueue;
-@property (atomic) BOOL queueing;  // Made atomic - accessed across input/output queues
-@property (atomic) CMTimeScale time_base;  // Made atomic - accessed across input/output queues
-@property (atomic, strong, nullable) __attribute__((NSObject)) CMFormatDescriptionRef desc;  // Made atomic - for output CMSampleBufferRef
-@property (atomic, strong, nullable) __attribute__((NSObject)) CFDictionaryRef pbAttachments; // Made atomic - for CVImageBufferRef
-
-// private atomic - state management that coordinates across pipeline components
-@property (atomic, readwrite) int64_t lastEnqueuedPTS; // Made atomic - for Filter, accessed across queues
-@property (atomic, readwrite) int64_t lastDequeuedPTS; // Made atomic - for Filter, accessed across queues
-
-// private properties for metadata caching
-@property (atomic, assign) BOOL colorMetadataCached;
-
-// public atomic redefined
-@property (readwrite) BOOL failed;
-@property (readwrite) AVAssetWriterStatus writerStatus; // MEInput
-@property (readwrite) AVAssetReaderStatus readerStatus; // MEOutput
-
-// Configuration management (now delegated to encoder pipeline)
-@property (atomic, strong, readwrite, nullable) MEVideoEncoderConfig *videoEncoderConfig; // lazy from videoEncoderSetting
-@property (atomic, assign) BOOL configIssuesLogged;
-
-// Computed properties that delegate to pipeline components
-@property (readonly) BOOL videoFilterIsReady;
-@property (readonly) BOOL videoFilterEOF;
-@property (readonly) BOOL filteredValid;
-@property (readonly) BOOL videoEncoderIsReady;
-@property (readonly) BOOL videoEncoderEOF;
-@property (readonly) BOOL videoFilterFlushed;
-@property (readonly) BOOL videoEncoderFlushed;
-
-@end
-
-NS_ASSUME_NONNULL_END
-
-/* =================================================================================== */
-// MARK: -
-/* =================================================================================== */
-
-NS_ASSUME_NONNULL_BEGIN
-
 @implementation MEManager
-
-//
-@synthesize pbAttachments;
-// Synchronization semaphores
-@synthesize timestampGapSemaphore;
-@synthesize filterReadySemaphore;
-@synthesize encoderReadySemaphore;
-@synthesize eagainDelaySemaphore;
-// public atomic redefined
-@synthesize failed;
-@synthesize readerStatus;
-@synthesize writerStatus;
-// public
-@synthesize videoFilterString;
-@synthesize videoEncoderSetting;
-@synthesize videoEncoderConfig;
-@synthesize sourceExtensions;
-@synthesize initialDelayInSec;
-@synthesize verbose = _verbose;
-@synthesize log_level;
 
 - (instancetype) init
 {
@@ -183,6 +97,33 @@ NS_ASSUME_NONNULL_BEGIN
     self.encoderPipeline.videoEncoderSetting = setting;
     self.sampleBufferFactory.videoEncoderSetting = setting;
 }
+
+/* =================================================================================== */
+// MARK: -
+/* =================================================================================== */
+
+//
+@synthesize pbAttachments;
+
+// Synchronization semaphores
+@synthesize timestampGapSemaphore;
+@synthesize filterReadySemaphore;
+@synthesize encoderReadySemaphore;
+@synthesize eagainDelaySemaphore;
+
+// public atomic redefined
+@synthesize failed;
+@synthesize readerStatus;
+@synthesize writerStatus;
+
+// public
+@synthesize videoFilterString;
+@synthesize videoEncoderSetting;
+@synthesize videoEncoderConfig;
+@synthesize sourceExtensions;
+@synthesize initialDelayInSec;
+@synthesize verbose = _verbose;
+@synthesize log_level;
 
 /* =================================================================================== */
 // MARK: - Internal alias forwarding (IO bridge clarity)
