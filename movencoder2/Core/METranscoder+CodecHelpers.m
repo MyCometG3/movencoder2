@@ -52,7 +52,7 @@ uint32_t formatIDFor(NSString* fourCC)
 
 - (void) prepareCopyChannelWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw of:(AVMediaType)type
 {
-    for (AVAssetTrack* track in [movie tracksWithMediaType:type]) {
+    for (AVAssetTrack* track in [self tracksForMovie:movie mediaType:type]) {
         // source
         NSDictionary<NSString*,id>* arOutputSetting = nil;
         AVAssetReaderOutput* arOutput = [AVAssetReaderTrackOutput assetReaderTrackOutputWithTrack:track outputSettings:arOutputSetting];

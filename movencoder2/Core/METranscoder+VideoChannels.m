@@ -26,7 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
         return;
     }
     
-    for (AVMovieTrack* track in [movie tracksWithMediaType:AVMediaTypeVideo]) {
+    for (AVMovieTrack* track in [self tracksForMovie:movie mediaType:AVMediaTypeVideo]) {
         // source
         NSMutableDictionary<NSString*,id>* arOutputSetting = [NSMutableDictionary dictionary];
         [self addDecompressionPropertiesOf:track setting:arOutputSetting];
@@ -72,7 +72,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void) prepareVideoMEChannelsWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw
 {
-    for (AVMovieTrack* track in [movie tracksWithMediaType:AVMediaTypeVideo]) {
+    for (AVMovieTrack* track in [self tracksForMovie:movie mediaType:AVMediaTypeVideo]) {
         //
         NSString* key = keyForTrackID(track.trackID);
         //NSDictionary* managers = self.managers[key];

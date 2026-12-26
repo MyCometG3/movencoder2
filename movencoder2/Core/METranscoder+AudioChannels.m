@@ -60,7 +60,7 @@ static void MEAdjustAudioBitrateIfNeeded(NSMutableDictionary<NSString*,id>* awIn
         return;
     }
     
-    NSArray<AVMovieTrack*>* audioTracks = [movie tracksWithMediaType:AVMediaTypeAudio];
+    NSArray<AVMovieTrack*>* audioTracks = [self tracksForMovie:movie mediaType:AVMediaTypeAudio];
     for (AVMovieTrack* track in audioTracks) {
         NSString* key = keyForTrackID(track.trackID);
         MEAudioConverter* audioConverter = self.managers[key];
@@ -285,7 +285,7 @@ static void MEAdjustAudioBitrateIfNeeded(NSMutableDictionary<NSString*,id>* awIn
         return;
     }
     
-    for (AVMovieTrack* track in [movie tracksWithMediaType:AVMediaTypeAudio]) {
+    for (AVMovieTrack* track in [self tracksForMovie:movie mediaType:AVMediaTypeAudio]) {
         // source
         NSMutableDictionary<NSString*,id>* arOutputSetting = [NSMutableDictionary dictionary];
         arOutputSetting[AVFormatIDKey] = @(kAudioFormatLinearPCM);

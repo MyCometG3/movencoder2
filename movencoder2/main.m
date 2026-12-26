@@ -603,10 +603,10 @@ static METranscoder* _Nullable validateOpt(int argc, char * const * argv) {
     
     // Configure METranscoder with meve/mevf/mex264/mex265 or ve/ae/co
     {
-        NSArray *vList = [transcoder.inMovie tracksWithMediaType:AVMediaTypeVideo];
-        NSArray *mList = [transcoder.inMovie tracksWithMediaType:AVMediaTypeMuxed];
+        NSArray *vList = [transcoder tracksForMediaType:AVMediaTypeVideo];
+        NSArray *mList = [transcoder tracksForMediaType:AVMediaTypeMuxed];
         videoTracks = [vList arrayByAddingObjectsFromArray:mList];
-        audioTracks = [transcoder.inMovie tracksWithMediaType:AVMediaTypeAudio];
+        audioTracks = [transcoder tracksForMediaType:AVMediaTypeAudio];
     }
     if (meve || mevf) {
         if (videoTracks.count == 0) {

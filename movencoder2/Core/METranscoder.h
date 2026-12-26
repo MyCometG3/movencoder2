@@ -91,6 +91,17 @@ NS_ASSUME_NONNULL_BEGIN
 /* =================================================================================== */
 
 /**
+ Return tracks from the input movie matching the requested media type.
+
+ The returned tracks preserve the order from `inMovie.tracks`. An empty array
+ is returned when the input movie is unavailable or has no matching tracks.
+
+ @param mediaType Requested media type
+ @return Matching input movie tracks
+ */
+- (NSArray<AVMovieTrack*>*) tracksForMediaType:(AVMediaType)mediaType;
+
+/**
  Register MEManager for specified trackID
 
  @param meManager MEManager
@@ -110,7 +121,6 @@ NS_ASSUME_NONNULL_BEGIN
  Start export asynchronously
  */
 - (void) startAsync;
-
 
 /**
  Cancel export session

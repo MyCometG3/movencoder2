@@ -63,6 +63,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (strong, nullable) NSError* finalError;
 @property (assign) BOOL cancelled;    // atomic
 
+// MARK: - private methods
+
+- (NSArray<AVMovieTrack*>*) tracksForMovie:(AVMovie*)movie mediaType:(AVMediaType)mediaType;
+
 @end
 
 NS_ASSUME_NONNULL_END

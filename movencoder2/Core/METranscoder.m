@@ -81,7 +81,7 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 /* =================================================================================== */
-// MARK: - validation methods
+// MARK: - private methods
 /* =================================================================================== */
 
 - (BOOL)isReadable
@@ -152,9 +152,9 @@ NS_ASSUME_NONNULL_BEGIN
     if (!mov) return NO;
     
     // Check AV tracks
-    NSArray<AVMovieTrack*>* vTrack = [mov tracksWithMediaType:AVMediaTypeVideo];
-    NSArray<AVMovieTrack*>* aTrack = [mov tracksWithMediaType:AVMediaTypeAudio];
-    NSArray<AVMovieTrack*>* mTrack = [mov tracksWithMediaType:AVMediaTypeMuxed];
+    NSArray<AVMovieTrack*>* vTrack = [self tracksForMovie:mov mediaType:AVMediaTypeVideo];
+    NSArray<AVMovieTrack*>* aTrack = [self tracksForMovie:mov mediaType:AVMediaTypeAudio];
+    NSArray<AVMovieTrack*>* mTrack = [self tracksForMovie:mov mediaType:AVMediaTypeMuxed];
     if (vTrack.count == 0 && aTrack.count == 0 && mTrack.count == 0) return NO;
     
     // Check Duration
@@ -165,9 +165,27 @@ NS_ASSUME_NONNULL_BEGIN
     return YES;
 }
 
+- (NSArray<AVMovieTrack*>*) tracksForMovie:(AVMovie*)movie mediaType:(AVMediaType)mediaType
+{
+    NSMutableArray<AVMovieTrack*>* matchingTracks = [NSMutableArray array];
+    for (AVMovieTrack* track in movie.tracks) {
+        if ([track.mediaType isEqualToString:mediaType]) {
+            [matchingTracks addObject:track];
+        }
+    }
+    return [matchingTracks copy];
+}
+
 /* =================================================================================== */
 // MARK: - public methods
 /* =================================================================================== */
+
+- (NSArray<AVMovieTrack*>*) tracksForMediaType:(AVMediaType)mediaType
+{
+    AVMovie* movie = self.inMovie;
+    if (!movie) return @[];
+    return [self tracksForMovie:movie mediaType:mediaType];
+}
 
 - (void) registerMEManager:(MEManager *)meManager forTrackID:(CMPersistentTrackID)trackID
 {
@@ -212,6 +230,10 @@ NS_ASSUME_NONNULL_BEGIN
         [self cancelExportCustom];
     }
 }
+
+/* =================================================================================== */
+// MARK: -
+/* =================================================================================== */
 
 - (void)setVerbose:(BOOL)v
 {
