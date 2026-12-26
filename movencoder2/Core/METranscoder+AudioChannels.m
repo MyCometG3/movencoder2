@@ -17,9 +17,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@implementation METranscoder (AudioChannels)
-
+/* =================================================================================== */
 // MARK: - Shared Audio Helper (minimal extraction)
+/* =================================================================================== */
+
 static void MEAdjustAudioBitrateIfNeeded(NSMutableDictionary<NSString*,id>* awInputSetting,
                                          AVAudioChannelLayout* channelLayout,
                                          int sampleRate,
@@ -51,6 +52,12 @@ static void MEAdjustAudioBitrateIfNeeded(NSMutableDictionary<NSString*,id>* awIn
         SecureLogf(@"Bitrate adjustment to %@ from %@", prev, @(requestedBitrate));
     }
 }
+
+/* =================================================================================== */
+// MARK: - Category implementation
+/* =================================================================================== */
+
+@implementation METranscoder (AudioChannels)
 
 
 - (void) prepareAudioMEChannelsWith:(AVMovie*)movie from:(AVAssetReader*)ar to:(AVAssetWriter*)aw

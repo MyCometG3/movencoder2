@@ -30,8 +30,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @implementation MEAudioConverter
 
-@synthesize mediaTimeScale;
-
 - (instancetype)init
 {
     if (self = [super init]) {
@@ -138,13 +136,18 @@ NS_ASSUME_NONNULL_BEGIN
     }
 }
 
+/* =================================================================================== */
+// MARK: -
+/* =================================================================================== */
+
+@synthesize mediaTimeScale;
+
 - (AVMediaType)mediaType
 {
     return AVMediaTypeAudio;
 }
 
 - (AVMediaType)mediaTypeInternal { return [self mediaType]; }
-
 - (CMTimeScale)mediaTimeScaleInternal { return self.mediaTimeScale; }
 - (void)setMediaTimeScaleInternal:(CMTimeScale)mediaTimeScale { self.mediaTimeScale = mediaTimeScale; }
 

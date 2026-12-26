@@ -42,19 +42,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 // MARK: - 
 
-@synthesize inputURL;
-@synthesize outputURL;
-@synthesize param = param;
-@synthesize startTime;
-@synthesize endTime;
-
-@synthesize verbose;
-@synthesize lastProgress;
-
-@synthesize sbChannels;
-
-@synthesize timeStamp0, timeStamp1;
-
 - (instancetype)initWithInput:(NSURL*) input output:(NSURL*) output
 {
     if (self = [super init]) {
@@ -78,6 +65,62 @@ NS_ASSUME_NONNULL_BEGIN
 + (instancetype)transcoderWithInput:(NSURL*) input output:(NSURL*) output
 {
     return [[self alloc] initWithInput:input output:output];
+}
+
+/* =================================================================================== */
+// MARK: -
+/* =================================================================================== */
+
+@synthesize inputURL;
+@synthesize outputURL;
+
+@synthesize param = param;
+@synthesize startTime;
+@synthesize endTime;
+
+@synthesize verbose;
+@synthesize lastProgress;
+
+@synthesize sbChannels;
+
+@synthesize timeStamp0, timeStamp1;
+
+- (void)setVerbose:(BOOL)v
+{
+    verbose = v; // keep property ivar in sync
+    self.transcodeConfig.verbose = v;
+}
+
+- (void)setParam:(NSMutableDictionary *)paramIn
+{
+    NSMutableDictionary *normalizedParams = paramIn ?: [NSMutableDictionary dictionary];
+    param = normalizedParams;
+    self.transcodeConfig.encodingParams = normalizedParams;
+}
+
+- (void)setCallbackQueue:(dispatch_queue_t _Nullable)queue
+{
+    _callbackQueue = queue;
+    self.transcodeConfig.callbackQueue = queue;
+}
+
+- (void)setStartCallback:(dispatch_block_t _Nullable)block
+{
+    _startCallback = block;
+    self.transcodeConfig.startCallback = block;
+}
+
+- (void)setProgressCallback:(progress_block_t _Nullable)block
+{
+    _progressCallback = block;
+    // Bridge to internal configuration type
+    self.transcodeConfig.progressCallback = (MEProgressBlock)block;
+}
+
+- (void)setCompletionCallback:(dispatch_block_t _Nullable)block
+{
+    _completionCallback = block;
+    self.transcodeConfig.completionCallback = block;
 }
 
 /* =================================================================================== */
@@ -229,48 +272,6 @@ NS_ASSUME_NONNULL_BEGIN
         if (self.cancelled) return;
         [self cancelExportCustom];
     }
-}
-
-/* =================================================================================== */
-// MARK: -
-/* =================================================================================== */
-
-- (void)setVerbose:(BOOL)v
-{
-    verbose = v; // keep property ivar in sync
-    self.transcodeConfig.verbose = v;
-}
-
-- (void)setParam:(NSMutableDictionary *)paramIn
-{
-    NSMutableDictionary *normalizedParams = paramIn ?: [NSMutableDictionary dictionary];
-    param = normalizedParams;
-    self.transcodeConfig.encodingParams = normalizedParams;
-}
-
-- (void)setCallbackQueue:(dispatch_queue_t _Nullable)queue
-{
-    _callbackQueue = queue;
-    self.transcodeConfig.callbackQueue = queue;
-}
-
-- (void)setStartCallback:(dispatch_block_t _Nullable)block
-{
-    _startCallback = block;
-    self.transcodeConfig.startCallback = block;
-}
-
-- (void)setProgressCallback:(progress_block_t _Nullable)block
-{
-    _progressCallback = block;
-    // Bridge to internal configuration type
-    self.transcodeConfig.progressCallback = (MEProgressBlock)block;
-}
-
-- (void)setCompletionCallback:(dispatch_block_t _Nullable)block
-{
-    _completionCallback = block;
-    self.transcodeConfig.completionCallback = block;
 }
 
 @end

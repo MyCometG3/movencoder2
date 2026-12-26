@@ -17,7 +17,9 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@implementation METranscoder (CodecHelpers)
+/* =================================================================================== */
+// MARK: -
+/* =================================================================================== */
 
 uint32_t formatIDFor(NSString* fourCC)
 {
@@ -39,6 +41,12 @@ uint32_t formatIDFor(NSString* fourCC)
     }
     return result;
 }
+
+/* =================================================================================== */
+// MARK: - Category implementation
+/* =================================================================================== */
+
+@implementation METranscoder (CodecHelpers)
 
 - (uint32_t) audioFormatID
 {
