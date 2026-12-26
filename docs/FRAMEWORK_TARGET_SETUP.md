@@ -61,7 +61,7 @@ build/Debug/
 
 - **Product Name**: MovEncoder2.framework
 - **Architecture**: arm64 only
-- **Deployment Target**: macOS 12.0
+- **Deployment Target**: macOS 15.0
 - **Source Files**: All .m files except main.m (33 files)
 - **Public Headers**: 4 headers from Public/ directory
 - **System Frameworks**: Foundation, AVFoundation, CoreMedia, CoreVideo, VideoToolbox, CoreAudio
@@ -73,7 +73,7 @@ build/Debug/
 
 - **Product Name**: movencoder2
 - **Architecture**: arm64 only
-- **Deployment Target**: macOS 12.0
+- **Deployment Target**: macOS 15.0
 - **Source Files**: All .m files including main.m
 - **Unchanged**: Original configuration preserved
 
@@ -81,7 +81,7 @@ build/Debug/
 
 - **Product Name**: movencoder2Tests.xctest
 - **Architecture**: arm64 only (updated for consistency)
-- **Deployment Target**: macOS 12.0
+- **Deployment Target**: macOS 15.0
 - **Test Files**: 5 Objective-C test files in `movencoder2Tests/`
 
 ## Architecture Constraint
@@ -203,7 +203,7 @@ This naming strategy ensures:
 ## Distribution Considerations
 
 ### Requirements for End Users
-1. macOS 12.0 or later
+1. macOS 15.0 or later
 2. arm64 Mac (Apple Silicon)
 3. External libraries installed (FFmpeg, x264, x265) in /usr/local/lib or /opt/local/lib
 

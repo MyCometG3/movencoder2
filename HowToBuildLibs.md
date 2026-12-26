@@ -33,8 +33,8 @@
 
 ## Rebuild 3 linked libraries from source (optional)
     $ sudo vi /opt/local/etc/macports/macports.conf
-    macosx_deployment_target 12.0
-    => Set macosx_deployment_target to 12.0 or so
+    macosx_deployment_target 15.0
+    => Set macosx_deployment_target to 15.0 or so
     $
     $ sudo port -s -f upgrade --force bzip2 xz zlib 
     => Rebuild ports from source using specified macOS version
@@ -44,7 +44,7 @@
     => Verify dylib LC_BUILD_VERSION-minos is as expected
 
 ## Explicitly set compatible version (optional)
-    $ export MACOSX_DEPLOYMENT_TARGET=12.0
+    $ export MACOSX_DEPLOYMENT_TARGET=15.0
 
 ## Clone git repositories
     $ cd yourWorkDir
@@ -62,7 +62,7 @@
     $ cd yourWorkDir/x264/
     $ NPROC=$(sysctl -n hw.ncpu)
     $ ./configure --enable-static --enable-shared --system-libx264 --bit-depth=all \
-      --extra-cflags='-mmacosx-version-min=12.0' --extra-ldflags='-mmacosx-version-min=12.0' 
+      --extra-cflags='-mmacosx-version-min=15.0' --extra-ldflags='-mmacosx-version-min=15.0'
     $ make -j${NPROC}
     $ ls -l lib*.a lib*.dylib
     $ sudo make install
@@ -84,7 +84,7 @@
     $ cmake ../../../source \
       -DEXPORT_C_API=OFF -DENABLE_SHARED=OFF -DENABLE_CLI=OFF \
       -DHIGH_BIT_DEPTH=ON -DMAIN12=ON \
-      -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 
+      -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
     $ grep -E "ENABLE_CLI|ENABLE_SHARED|EXPORT_C_API|HIGH_BIT_DEPTH|MAIN12" CMakeCache.txt
     $ make -j${NPROC}
     $ ls -l  "$BUILD_DIR/12bit/libx265.a"
@@ -96,7 +96,7 @@
     $ cmake ../../../source \
       -DEXPORT_C_API=OFF -DENABLE_SHARED=OFF -DENABLE_CLI=OFF \
       -DHIGH_BIT_DEPTH=ON -DMAIN12=OFF \
-      -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 
+      -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
     $ grep -E "ENABLE_CLI|ENABLE_SHARED|EXPORT_C_API|HIGH_BIT_DEPTH|MAIN12" CMakeCache.txt
     $ make -j${NPROC}
     $ ls -l  "$BUILD_DIR/10bit/libx265.a"
@@ -111,7 +111,7 @@
       -DEXTRA_LINK_FLAGS=-L. \
       -DEXTRA_LIB="x265_main10.a;x265_main12.a" \
       -DLINKED_10BIT=ON -DLINKED_12BIT=ON \
-      -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 
+      -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
     $ grep -E "ENABLE_CLI|ENABLE_SHARED|EXPORT_C_API|HIGH_BIT_DEPTH|MAIN12" CMakeCache.txt
     $ make -j${NPROC}
     $ ls -l lib*.a lib*.dylib x265
@@ -128,7 +128,7 @@
     $ NPROC=$(sysctl -n hw.ncpu)
     $ PKG_CONFIG_PATH="/usr/local/lib/pkgconfig" ./configure \
       --enable-gpl --enable-version3 --enable-shared --enable-libx264 --enable-libx265 \
-      --extra-cflags='-mmacosx-version-min=12.0' --extra-ldflags='-mmacosx-version-min=12.0'
+      --extra-cflags='-mmacosx-version-min=15.0' --extra-ldflags='-mmacosx-version-min=15.0'
     $ make -j${NPROC}
     $ ls -l */lib*.a */lib*.dylib ffmpeg ffprobe
     $ sudo make install

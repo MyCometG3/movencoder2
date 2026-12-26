@@ -140,7 +140,7 @@ Created comprehensive documentation (60+ KB total):
    - Target: MovEncoder2Framework
    - Product: MovEncoder2.framework
    - Architecture: arm64
-   - Deployment Target: macOS 12.0
+   - Deployment Target: macOS 15.0
 
 2. **Public Headers Configured**
    - All 4 public headers properly marked as "Public"
@@ -293,7 +293,7 @@ Pod::Spec.new do |s|
   s.homepage     = "https://github.com/MyCometG3/movencoder2"
   s.license      = { :type => "GPL-2.0-or-later", :file => "COPYING.txt" }
   s.author       = "MyCometG3"
-  s.platform     = :osx, "12.0"
+  s.platform     = :osx, "15.0"
   s.source       = { :git => "https://github.com/MyCometG3/movencoder2.git", :tag => "#{s.version}" }
   s.source_files = "movencoder2/**/*.{h,m}"
   s.public_header_files = "movencoder2/Public/*.h"

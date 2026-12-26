@@ -44,7 +44,7 @@ The MovEncoder2Framework target has been successfully created and configured wit
 **Product Name:** MovEncoder2.framework  
 **Type:** macOS Framework  
 **Architecture:** arm64  
-**Deployment Target:** macOS 12.0
+**Deployment Target:** macOS 15.0
 
 ### Implementation Details
 
@@ -284,7 +284,7 @@ Pod::Spec.new do |s|
   s.license      = { :type => "GPL-2.0-or-later", :file => "COPYING.txt" }
   s.author       = "MyCometG3"
 
-  s.platform     = :osx, "12.0"
+  s.platform     = :osx, "15.0"
   s.source       = { :git => "https://github.com/MyCometG3/movencoder2.git", :tag => "#{s.version}" }
 
   s.source_files = "movencoder2/**/*.{h,m}"
