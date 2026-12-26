@@ -172,16 +172,19 @@ NS_ASSUME_NONNULL_END
             goto end;
         }
         
-        // Set pixel formats for buffersink
-        size_t pix_fmts_length = 0;
+        // Set pixel formats for buffersink.
+        size_t pixel_formats_length = 0;
         for (size_t i = 0; pix_fmt_list[i] != AV_PIX_FMT_NONE; i++) {
-            pix_fmts_length++;
+            pixel_formats_length++;
         }
-        size_t size_bytes = pix_fmts_length * sizeof(enum AVPixelFormat);
-        ret = av_opt_set_bin(buffersink_ctx, "pix_fmts",
-                             (uint8_t *)pix_fmt_list,
-                             (int)size_bytes,
-                             AV_OPT_SEARCH_CHILDREN);
+        if (pixel_formats_length == 0) {
+            SecureErrorLog(@"[MEFilterPipeline] ERROR: No output pixel formats configured.");
+            goto end;
+        }
+        ret = av_opt_set_array(buffersink_ctx, "pixel_formats",
+                               AV_OPT_SEARCH_CHILDREN, 0,
+                               (unsigned int)pixel_formats_length,
+                               AV_OPT_TYPE_PIXEL_FMT, pix_fmt_list);
         if (ret < 0) {
             SecureErrorLogf(@"[MEFilterPipeline] ERROR: Cannot set output pixel format (%@)", [MEErrorFormatter stringFromFFmpegCode:ret]);
             goto end;
