@@ -1,6 +1,6 @@
 # Internal API Reference
 
-**Last Updated:** March 2026  
+**Last Updated:** December 2026
 **Audience:** Library maintainers and contributors
 
 ---

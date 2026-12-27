@@ -1,6 +1,6 @@
 # movencoder2 API Guidelines
 
-**Last Updated:** March 2026
+**Last Updated:** December 2026
 
 ---
 
@@ -191,6 +191,7 @@ Headers **not** in the `Public/` directory are considered internal implementatio
 - `MEManager.h` - Video encoding pipeline manager
 - `MEAudioConverter.h` - Audio processing coordinator
 - `METranscoder+Internal.h` - Private METranscoder extensions
+- `METranscoder+Registration.h` - Internal manager/converter registration hooks
 
 ### Pipeline Layer (Internal)
 - `MEEncoderPipeline.h` - Video encoder abstraction

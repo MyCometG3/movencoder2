@@ -1,6 +1,6 @@
 # Xcode Project Setup for Public API
 
-**Last Updated:** March 2026
+**Last Updated:** December 2026
 
 ## Overview
 
@@ -133,7 +133,11 @@ clang -framework MovEncoder2 -framework Foundation test.m -o test
 
 ---
 
-## Module Map (Optional for Swift/Modules)
+## Module Map (Optional manual configuration)
+
+Xcode generates the framework module map for the current project configuration.
+The following manual configuration is only needed when automatic module
+generation is insufficient for a custom integration.
 
 For module support, create `movencoder2/Public/module.modulemap`:
 
@@ -153,7 +157,7 @@ framework module MovEncoder2 {
 }
 ```
 
-Then in Build Settings:
+If a manual module map is required, then in Build Settings:
 - Set **"Defines Module"** to **YES**
 - Set **"Module Map File"** to `$(SRCROOT)/movencoder2/Public/module.modulemap`
 

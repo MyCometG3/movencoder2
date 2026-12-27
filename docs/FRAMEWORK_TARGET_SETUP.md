@@ -1,6 +1,6 @@
 # Framework Target Setup
 
-**Last Updated:** March 2026
+**Last Updated:** December 2026
 
 ## Overview
 

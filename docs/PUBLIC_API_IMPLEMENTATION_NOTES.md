@@ -1,8 +1,8 @@
 # Public/Internal API Separation - Implementation Notes
 
-**Last Updated:** March 2026
+**Last Updated:** December 2026
 
-**Summary:** This document describes the public/internal API separation implementation as described in the README's planned future steps.
+**Summary:** This document records the completed public/internal API separation and framework target configuration.
 
 **Status:** ✅ **COMPLETE** - All components implemented including framework target configuration
 
@@ -167,9 +167,7 @@ Created comprehensive documentation (60+ KB total):
 
 ---
 
-## What Still Needs to Be Done
-
-### Future Enhancements (Optional)
+## Optional Future Enhancements
 
 The following enhancements could be added in the future:
 
@@ -254,8 +252,6 @@ This separation provides:
 ✅ **Approachable** - Easy for new users to adopt  
 
 ---
-
-## Future Enhancements (Post-Xcode Configuration)
 
 ### Swift Package Manager Support
 
@@ -345,7 +341,9 @@ With stable public API, adopt semantic versioning:
 
 ## Files Changed Summary
 
-### New Files (9 files, ~65 KB)
+### Implementation inventory
+
+The following files comprise the public API and documentation implementation:
 - `movencoder2/Public/MovEncoder2.h` (umbrella header)
 - `movencoder2/Public/METranscoder.h` (copy)
 - `movencoder2/Public/MEVideoEncoderConfig.h` (copy)
@@ -410,4 +408,4 @@ The foundation is now in place. The remaining Xcode project configuration is str
 
 ---
 
-**Next Step:** Follow `docs/XCODE_PROJECT_SETUP.md` to complete the Xcode project configuration on macOS.
+**Reference:** `docs/XCODE_PROJECT_SETUP.md` documents the completed Xcode project configuration and serves as a maintenance reference.

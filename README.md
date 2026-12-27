@@ -82,8 +82,8 @@ For detailed API documentation, see [docs/API_GUIDELINES.md](docs/API_GUIDELINES
 ```
 ## Development environment
 ```
-macOS 26.2 Tahoe
-Xcode 26.2
+macOS 27.3.1
+Xcode 27.3
 ```
 ## License
 ```
@@ -95,11 +95,7 @@ GPL-2.0-or-later
 ## Runtime requirement
 
 ```
-macOS 12.xx (Monterey)
-macOS 13.xx (Ventura)
-macOS 14.xx (Sonoma)
-macOS 15.xx (Sequoia)
-macOS 26.xx (Tahoe)
+macOS 15.0 or later
 ```
 
 ## Required libraries

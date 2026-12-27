@@ -1,6 +1,6 @@
 # Developer Quick Reference
 
-**Last Updated:** March 2026
+**Last Updated:** December 2026
 
 ---
 
@@ -18,8 +18,13 @@ $ sudo port install yasm nasm cmake pkgconfig
 # 3. Open in Xcode
 $ open movencoder2.xcodeproj
 
-# 4. Build (⌘B)
-# Product will be in DerivedData
+# 4. Build from the command line (optional)
+$ xcodebuild -project movencoder2.xcodeproj \
+    -scheme movencoder2 \
+    -configuration Debug \
+    -derivedDataPath build/DerivedData \
+    build
+# Product: build/DerivedData/Build/Products/Debug/movencoder2
 ```
 
 ### Running Tests
@@ -28,17 +33,21 @@ $ open movencoder2.xcodeproj
 # In Xcode: ⌘U (Product > Test)
 
 # Or via xcodebuild:
-$ xcodebuild test -scheme movencoder2Tests -destination 'platform=macOS'
+$ xcodebuild test -scheme movencoder2Tests \
+    -destination 'platform=macOS' \
+    -derivedDataPath build/DerivedData
 ```
 
 ### Basic Usage
 
 ```bash
 # Simple H.264 transcode
-$ ./movencoder2 -i input.mov -o output.mov --meve "c=libx264;b=5M;r=30000:1001"
+$ build/DerivedData/Build/Products/Debug/movencoder2 \
+    -i input.mov -o output.mov --meve "c=libx264;b=5M;r=30000:1001"
 
 # H.265 transcode with audio
-$ ./movencoder2 -i input.mov -o output.mov \
+$ build/DerivedData/Build/Products/Debug/movencoder2 \
+    -i input.mov -o output.mov \
     --meve "c=libx265;b=8M;r=24:1" \
     --ae "encode=y;bitrate=192k"
 ```
@@ -712,4 +721,4 @@ $ grep -r "TODO\|FIXME" movencoder2 --include="*.m" --include="*.h"
 
 **Document Version:** 1.0  
 **Maintainer:** MyCometG3  
-**Last Review:** March 2026
+**Last Review:** December 2026
