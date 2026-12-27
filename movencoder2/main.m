@@ -10,13 +10,13 @@
 
 @import Foundation;
 
-#import "MECommon.h"
-#import "parseUtil.h"
-#import "monitorUtil.h"
-#import "METranscoder.h"
-#import "MEManager.h"
-#import "MEAudioConverter.h"
-#import "MESecureLogging.h"
+#import "Utils/MECommon.h"
+#import "Utils/parseUtil.h"
+#import "Utils/monitorUtil.h"
+#import "Core/METranscoder+Registration.h"
+#import "Core/MEManager.h"
+#import "Core/MEAudioConverter.h"
+#import "Utils/MESecureLogging.h"
 #import <getopt.h>
 
 NS_ASSUME_NONNULL_BEGIN

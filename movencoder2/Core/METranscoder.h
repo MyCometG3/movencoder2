@@ -16,11 +16,6 @@
 @import VideoToolbox;
 @import CoreAudio;
 
-@class MEManager;
-@class MEInput;
-@class MEOutput;
-@class MEAudioConverter;
-
 /* =================================================================================== */
 // MARK: -
 /* =================================================================================== */
@@ -100,22 +95,6 @@ NS_ASSUME_NONNULL_BEGIN
  @return Matching input movie tracks
  */
 - (NSArray<AVMovieTrack*>*) tracksForMediaType:(AVMediaType)mediaType;
-
-/**
- Register MEManager for specified trackID
-
- @param meManager MEManager
- @param trackID trackID
- */
-- (void) registerMEManager:(MEManager*)meManager forTrackID:(CMPersistentTrackID)trackID;
-
-/**
- Register MEAudioConverter for specified trackID
-
- @param meAudioConverter MEAudioConverter
- @param trackID trackID
- */
-- (void) registerMEAudioConverter:(MEAudioConverter*)meAudioConverter forTrackID:(CMPersistentTrackID)trackID;
 
 /**
  Start export asynchronously
