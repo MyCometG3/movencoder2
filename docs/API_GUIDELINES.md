@@ -256,7 +256,7 @@ let transcoder = METranscoder(input: inputURL, output: outputURL)
 
 ```ruby
 # Future CocoaPods support (planned)
-pod 'MovEncoder2', '~> 1.16'
+pod 'MovEncoder2', '~> 1.17'
 ```
 
 ---
